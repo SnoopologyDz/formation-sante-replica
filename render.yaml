@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: formation-sante-replica
+    runtime: python
+    buildCommand: ""
+    startCommand: python serve_local.py
+    plan: free

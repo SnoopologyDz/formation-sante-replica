@@ -1,0 +1,1291 @@
+
+<!DOCTYPE html>
+<html class="no-js lang-ar" lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>موقع تسجيلات شبه طبي</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="keywords"
+          content="مسابقة, شبه الطبي, concours, paramedical">
+
+    <meta name="description"
+          content="تسجيل شبه الطبي">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet"
+          href="assets/css/bootstrap-rtl.css">
+
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Template -->
+    <link href="css/style.css"
+          rel="stylesheet">
+
+
+    <!-- =========================================================
+         CHARTE GRAPHIQUE
+         ========================================================= -->
+
+    <style>
+
+        :root {
+            --charte-primary: #0F4C5C;
+            --charte-primary-dark: #0A3A47;
+            --charte-secondary: #0FB5B5;
+            --charte-light: #F4F8F9;
+            --charte-dark: #192B2A;
+            --charte-white: #FFFFFF;
+            --charte-border: #E2EAEC;
+            --charte-placeholder: #8C9A9C;
+            --charte-text: #2C3E42;
+        }
+
+
+        /* -------------------------------------------------------
+           BASE
+        ------------------------------------------------------- */
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", "Noto Naskh Arabic", sans-serif;
+            color: var(--charte-dark);
+            background-color: #0B4A56; /* fallback */
+            overflow-x: hidden;
+        }
+
+        input, button {
+            font-family: "DM Sans", "Noto Naskh Arabic", sans-serif;
+        }
+
+
+        /* =====================================================
+           FOND GLOBAL — Dégradé bleu-turquoise
+        ===================================================== */
+
+        .login-page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+
+            background:
+                radial-gradient(circle at 20% 15%, rgba(15, 181, 181, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(10, 58, 71, 0.55) 0%, transparent 55%),
+                linear-gradient(135deg, #0A4A56 0%, #0E6470 45%, #0B7F8A 100%);
+        }
+
+        .login-page-bg::before {
+            content: "";
+            position: absolute;
+            width: 900px;
+            height: 900px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(15, 181, 181, 0.18) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+        }
+
+        .login-page-bg::after {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10, 58, 71, 0.35) 0%, transparent 70%);
+            bottom: -250px;
+            left: -250px;
+        }
+
+
+        /* =====================================================
+           NAVBAR — IDENTIQUE à index.html
+        ===================================================== */
+
+        .main-navbar {
+            width: 100%;
+            background: var(--charte-white);
+            border-bottom: 1px solid var(--charte-border);
+            box-shadow: 0 4px 18px rgba(0, 86, 108, 0.08);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-inner {
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            margin: 0;
+            color: var(--charte-primary);
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+        }
+
+        /* Menu : visible en desktop */
+        .main-navigation {
+            display: flex !important;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link-custom {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            color: var(--charte-primary);
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 7px;
+            text-decoration: none;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            transition: color .25s ease, background-color .25s ease;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--charte-secondary);
+            background: rgba(0, 174, 177, 0.07);
+        }
+
+        .nav-link-custom.active { color: var(--charte-secondary); }
+
+        .nav-link-custom.active::after {
+            content: "";
+            position: absolute;
+            right: 15px;
+            left: 15px;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 3px;
+            background: var(--charte-secondary);
+        }
+
+        .nav-login {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            margin-right: 5px;
+            border-radius: 7px;
+            background: var(--charte-primary);
+            border: 1px solid var(--charte-primary);
+            color: var(--charte-white) !important;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            transition: all .3s ease;
+        }
+
+        .nav-login:hover {
+            background: var(--charte-secondary);
+            border-color: var(--charte-secondary);
+            color: var(--charte-white) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Bouton hamburger */
+        .navbar-toggler-custom {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 7px;
+            background: transparent;
+            border: 1px solid #006233;
+            color: #006233;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .navbar-toggler-custom:hover {
+            background: rgba(0, 98, 51, 0.10);
+            border-color: #006233;
+            color: #006233;
+        }
+
+        .navbar-toggler-custom:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 98, 51, 0.20);
+        }
+
+
+        /* =====================================================
+           ZONE LOGIN
+        ===================================================== */
+
+        .limiter {
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container-login100 {
+            width: 100%;
+            min-height: calc(100vh - 90px);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+
+        /* =====================================================
+           BLOC LOGIN — Carte blanche
+        ===================================================== */
+
+        .wrap-login100 {
+            width: 100%;
+            max-width: 460px;
+
+            background-color: var(--charte-white);
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 60px rgba(15, 76, 92, 0.12),
+                0 6px 20px rgba(15, 76, 92, 0.06);
+
+            border: 1px solid rgba(15, 76, 92, 0.05);
+        }
+
+
+        /* =====================================================
+           HEADER LOGIN — Icône + Titre + Sous-titre
+        ===================================================== */
+
+        .login100-form-title {
+            position: relative;
+
+            padding: 40px 30px 30px;
+
+            background: var(--charte-white);
+
+            text-align: center;
+        }
+
+
+        .login-icon-box {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg, #E8F1F2, #D5E8EA);
+            border-radius: 16px;
+
+            box-shadow: 0 4px 12px rgba(15, 76, 92, 0.08);
+        }
+
+        .login-icon-box i {
+            font-size: 32px;
+            color: var(--charte-primary);
+        }
+
+
+        .login100-form-title-1 {
+            display: block;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 26px;
+            font-weight: 700;
+
+            color: var(--charte-primary);
+
+            line-height: 1.5;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login100-form-title-app {
+            display: block;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 22px;
+            font-weight: 700;
+
+            color: var(--charte-primary);
+
+            line-height: 1.5;
+
+            margin-bottom: 14px;
+        }
+
+
+        .login100-form-subtitle {
+            display: block;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 14px;
+            font-weight: 400;
+
+            color: var(--charte-placeholder);
+
+            line-height: 1.7;
+        }
+
+
+        .login100-form-sep {
+            width: 50px;
+            height: 3px;
+            margin: 20px auto 0;
+
+            background: var(--charte-secondary);
+            border-radius: 3px;
+        }
+
+
+        /* =====================================================
+           FORMULAIRE
+        ===================================================== */
+
+        .login100-form {
+            width: 100%;
+
+            padding: 10px 40px 42px;
+
+            background-color: var(--charte-white);
+        }
+
+
+        /* =====================================================
+           CHAMPS
+        ===================================================== */
+
+        .wrap-input100 {
+            position: relative;
+
+            width: 100%;
+
+            margin-bottom: 24px;
+        }
+
+
+        .input100-label {
+            display: block;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            color: var(--charte-primary);
+
+            margin-bottom: 8px;
+
+            text-align: right;
+        }
+
+
+        .input100 {
+            width: 100%;
+
+            height: 54px;
+
+            padding: 0 48px 0 16px;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 16px;
+
+            color: var(--charte-text);
+
+            background: var(--charte-white);
+
+            border: 1.5px solid var(--charte-border);
+            border-radius: 10px;
+
+            outline: none;
+
+            text-align: right;
+
+            transition:
+                border-color .25s ease,
+                box-shadow .25s ease;
+        }
+
+
+        .input100::placeholder {
+            color: var(--charte-placeholder);
+            opacity: 1;
+            font-weight: 400;
+        }
+
+
+        .input100:focus {
+            border-color: var(--charte-secondary);
+
+            box-shadow: 0 0 0 4px rgba(15, 181, 181, 0.12);
+        }
+
+
+        .input100.error {
+            border-color: #E53E3E;
+            background: #FEF5F5;
+            color: #C53030;
+        }
+
+        .input100.error::placeholder {
+            color: #C53030;
+        }
+
+
+        /* =====================================================
+           ICÔNES
+        ===================================================== */
+
+        .ace-icon {
+            position: absolute;
+
+            bottom: 17px;
+            right: 16px;
+
+            font-size: 18px;
+
+            color: var(--charte-primary);
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           BOUTON PRINCIPAL
+        ===================================================== */
+
+        .container-login100-form-btn {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            margin-top: 30px;
+
+            gap: 0;
+        }
+
+
+        .login100-form-btn {
+            width: 100%;
+
+            height: 56px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 0 30px;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            color: var(--charte-white);
+
+            background: var(--charte-primary);
+
+            border: 1px solid var(--charte-primary);
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 6px 18px rgba(15, 76, 92, 0.22);
+
+            transition:
+                background-color .3s ease,
+                border-color .3s ease,
+                transform .2s ease,
+                box-shadow .3s ease;
+        }
+
+
+        .login100-form-btn:hover,
+        .login100-form-btn:focus {
+            background: var(--charte-secondary);
+
+            border-color: var(--charte-secondary);
+
+            color: var(--charte-white);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(15, 181, 181, 0.30);
+        }
+
+
+        .login100-form-btn:active {
+            transform: translateY(0);
+        }
+
+
+        .login100-form-btn i {
+            font-size: 17px;
+        }
+
+
+        /* =====================================================
+           SÉPARATEUR "أو"
+        ===================================================== */
+
+        .divider {
+            width: 100%;
+
+            margin: 26px 0 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 14px;
+        }
+
+        .divider hr {
+            flex: 1;
+
+            margin: 0;
+            border: 0;
+
+            border-top: 1px solid var(--charte-border);
+        }
+
+        .divider span {
+            flex-shrink: 0;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+
+            font-size: 15px;
+
+            color: var(--charte-placeholder);
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           BOUTON SSO
+        ===================================================== */
+
+        .btn-sso {
+            width: 100%;
+
+            height: 56px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 0 20px;
+
+            box-sizing: border-box;
+
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            color: var(--charte-white);
+
+            background: linear-gradient(
+                135deg,
+                var(--charte-secondary) 0%,
+                #0A8F8F 100%
+            );
+
+            border: none;
+            border-radius: 10px;
+
+            box-shadow: 0 6px 18px rgba(15, 181, 181, 0.25);
+
+            transition:
+                background .3s ease,
+                transform .2s ease,
+                box-shadow .3s ease;
+        }
+
+        .btn-sso:hover,
+        .btn-sso:focus {
+            background: linear-gradient(
+                135deg,
+                #0FA5A5 0%,
+                #086F6F 100%
+            );
+
+            color: var(--charte-white);
+
+            text-decoration: none;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 25px rgba(15, 181, 181, 0.35);
+        }
+
+        .btn-sso i {
+            font-size: 18px;
+        }
+
+        .sso-logo {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .login-footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px 20px 24px;
+            font-family: "DM Sans", "Noto Naskh Arabic", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--charte-placeholder);
+            letter-spacing: 0.02em;
+            background-color: var(--charte-white);
+            border-top: 1px solid var(--charte-border);
+        }
+
+        .login-footer strong {
+            color: var(--charte-primary);
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           LIENS
+        ===================================================== */
+
+        a {
+            color: var(--charte-primary);
+
+            transition: color .3s ease;
+        }
+
+        a:hover {
+            color: var(--charte-secondary);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 991.98px) {
+
+            .navbar-inner {
+                min-height: 82px;
+                padding: 10px 15px;
+                flex-wrap: wrap;
+            }
+
+            /* BOUTON HAMBURGER FORCÉ VISIBLE EN MOBILE */
+            .navbar-toggler-custom {
+                display: inline-flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: static !important;
+                order: 2;
+            }
+
+            /* Cache le menu en mobile par défaut */
+            .main-navigation,
+            .main-navigation.collapse:not(.show) {
+                display: none !important;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: 12px 0 10px;
+                margin-top: 8px;
+                border-top: 1px solid var(--charte-border);
+                flex-basis: 100%;
+                order: 3;
+            }
+
+            /* Quand Bootstrap ouvre le menu (.show) → on affiche */
+            .main-navigation.show {
+                display: flex !important;
+            }
+
+            .nav-link-custom,
+            .nav-login {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .nav-link-custom.active::after {
+                display: none;
+            }
+
+            .nav-login {
+                margin-right: 0;
+                margin-top: 6px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+
+            .brand-logo {
+                width: 58px;
+                height: 58px;
+            }
+
+            .brand-name { font-size: 21px; }
+        }
+
+        @media (max-width: 576px) {
+
+            .container-login100 {
+                min-height: calc(100vh - 70px);
+                padding: 25px 15px;
+            }
+
+            .wrap-login100 {
+                max-width: 100%;
+
+                border-radius: 14px;
+            }
+
+            .login100-form-title {
+                padding: 30px 22px 24px;
+            }
+
+            .login-icon-box {
+                width: 66px;
+                height: 66px;
+
+                margin-bottom: 18px;
+            }
+
+            .login-icon-box i {
+                font-size: 28px;
+            }
+
+            .login100-form-title-1 {
+                font-size: 22px;
+            }
+
+            .login100-form-title-app {
+                font-size: 19px;
+            }
+
+            .login100-form-subtitle {
+                font-size: 13px;
+            }
+
+            .login100-form {
+                padding: 8px 24px 32px;
+            }
+
+            .input100-label {
+                font-size: 14px;
+            }
+
+            .input100 {
+                height: 50px;
+                font-size: 15px;
+            }
+
+            .ace-icon {
+                bottom: 15px;
+                font-size: 17px;
+            }
+
+            .login100-form-btn,
+            .btn-sso {
+                height: 52px;
+                font-size: 16px;
+            }
+
+            .divider {
+                margin: 22px 0 18px;
+            }
+
+            .login-footer {
+                font-size: 12px;
+                padding: 16px 15px 20px;
+            }
+        }
+
+
+        /* =====================================================
+           LOADING / WAITING STATE
+        ===================================================== */
+
+        .login100-form-btn .btn-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: loginSpin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .login100-form-btn.is-loading .btn-spinner {
+            display: inline-block;
+        }
+
+        .login100-form-btn.is-loading .btn-icon {
+            display: none;
+        }
+
+        .login100-form-btn[disabled] {
+            opacity: 0.92;
+            cursor: wait;
+            transform: none;
+            box-shadow: 0 6px 18px rgba(15, 76, 92, 0.18);
+        }
+
+        @keyframes loginSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 42, 50, 0.28);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .login-loading-overlay.show {
+            display: flex;
+        }
+
+        .login-loading-card {
+            width: 100%;
+            max-width: 420px;
+            background: #FFFFFF;
+            border: 1px solid #E2EAEC;
+            border-radius: 18px;
+            padding: 34px 28px 30px;
+            text-align: center;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+        }
+
+        .login-loading-spinner {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            border: 4px solid #DCEBEC;
+            border-top-color: #0F4C5C;
+            border-right-color: #0FB5B5;
+            border-radius: 50%;
+            animation: loginSpin 0.9s linear infinite;
+        }
+
+        .login-loading-title {
+            margin: 0 0 10px;
+            color: #0F4C5C;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .login-loading-text {
+            margin: 0;
+            color: #6E8284;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .login-loading-note {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #EAF0F1;
+            color: #8C9A9C;
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 576px) {
+            .login-loading-card {
+                padding: 28px 20px 24px;
+                border-radius: 16px;
+            }
+            .login-loading-title { font-size: 22px; }
+            .login-loading-text { font-size: 15px; }
+        }
+
+    </style>
+
+
+    <!-- =========================================================
+         JAVASCRIPT VALIDATION
+         ========================================================= -->
+
+    <script>
+
+        function verif()
+        {
+            if (document.form1.user.value == "")
+            {
+                alert("يرجى ادخال البريد الإلكتروني");
+                document.form1.user.focus();
+                return false;
+            }
+
+            if (document.form1.pass.value == "")
+            {
+                alert("يرجى ادخال كلمة السر");
+                document.form1.pass.focus();
+                return false;
+            }
+
+            if (document.form1.dataset.submitting === "true") {
+                return false;
+            }
+
+            document.form1.teste.value = "true";
+            document.form1.dataset.submitting = "true";
+
+            var btn = document.getElementById("loginBtn");
+            var overlay = document.getElementById("loginLoading");
+            var btnText = btn ? btn.querySelector(".btn-text") : null;
+
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add("is-loading");
+            }
+            if (btnText) {
+                btnText.textContent = "جاري الدخول...";
+            }
+            if (overlay) {
+                overlay.classList.add("show");
+                overlay.setAttribute("aria-hidden", "false");
+            }
+
+            window.setTimeout(function () {
+                document.form1.submit();
+            }, 2200);
+
+            return false;
+        }
+
+
+        function donner_focus(chp)
+        {
+            document.getElementById(chp).focus();
+        }
+
+    </script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     FOND DÉCORATIF
+     ========================================================= -->
+
+<div class="login-page-bg"></div>
+
+
+<!-- =========================================================
+     MENU — Identique à index.html
+     ========================================================= -->
+
+<header class="main-navbar">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="brand" aria-label="وزارة الصحة">
+        <img src="img/logo.png" alt="وزارة الصحة" class="brand-logo">
+        <span class="brand-name">وزارة الصحة</span>
+      </a>
+
+      <!-- Bouton hamburger -->
+      <button class="navbar-toggler-custom" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainMenu"
+              aria-controls="mainMenu"
+              aria-expanded="false"
+              aria-label="القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Menu -->
+      <nav class="main-navigation collapse navbar-collapse" id="mainMenu" aria-label="القائمة الرئيسية">
+        <a href="index.html" class="nav-link-custom">الصفحة الرئيسية</a>
+        <a href="docs/formulaire.pdf" target="_blank" rel="noopener noreferrer" class="nav-link-custom">تحميل استمارة المعلومات</a>
+        <a href="arrete.html" class="nav-link-custom">القرار</a>
+        <a href="login.html" class="nav-login">دخول إلى الحساب</a>
+      </nav>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- =========================================================
+     LOGIN
+     ========================================================= -->
+
+<div class="limiter">
+
+    <div class="container-login100">
+
+        <div class="wrap-login100">
+
+
+            <!-- =========================================
+                 HEADER — Icône + Titre
+                 ========================================= -->
+
+            <div class="login100-form-title">
+
+                <div class="login-icon-box">
+                    <i class="fas fa-user-lock"></i>
+                </div>
+
+                <span class="login100-form-title-1">
+                  موقع تسجيل شبه الطّبي
+                </span>
+
+                <div class="login100-form-sep"></div>
+
+            </div>
+
+
+            <!-- =========================================
+                 FORM
+                 ========================================= -->
+
+            <form
+                action=""
+                method="post"
+                name="form1"
+                id="form1"
+                class="login100-form validate-form"
+                onsubmit="return verif();"
+            >
+
+                <input
+                    name="teste"
+                    type="hidden"
+                    id="teste"
+                    value="false"
+                >
+
+
+                <!-- =========================================
+                     USERNAME
+                     ========================================= -->
+
+                <div class="wrap-input100 validate-input"
+                     data-validate="Username is required">
+
+                    <label for="user" class="input100-label">
+                        البريد الإلكتروني
+                    </label>
+
+                    
+                        <input
+                            type="text"
+                            class="input100"
+                            name="user"
+                            id="user"
+                            value=""
+                            placeholder="أدخل بريدك الإلكتروني"
+                            autofocus
+                        >
+
+                        <i class="ace-icon fas fa-envelope"></i>
+
+                    
+                </div>
+
+
+                <!-- =========================================
+                     PASSWORD
+                     ========================================= -->
+
+                <div class="wrap-input100 validate-input"
+                     data-validate="Password is required">
+
+                    <label for="pass" class="input100-label">
+                        كلمة المرور
+                    </label>
+
+                    
+                        <input
+                            type="password"
+                            class="input100"
+                            name="pass"
+                            id="pass"
+                            placeholder="أدخل كلمة المرور"
+                            value=""
+                        >
+
+                        <i class="ace-icon fas fa-lock"></i>
+
+                    
+                </div>
+
+
+                <!-- =========================================
+                     BOUTONS
+                     ========================================= -->
+
+                <div class="container-login100-form-btn">
+
+                    <button
+                        type="submit"
+                        class="login100-form-btn"
+                        id="loginBtn"
+                    >
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <i class="fas fa-sign-in-alt btn-icon" aria-hidden="true"></i>
+                        <span class="btn-text">دخول</span>
+                    </button>
+
+
+                    <div class="divider">
+                    <hr><span>أو الدخول عبر</span><hr>
+                    </div>
+
+            <a href="auth/login.html" class="btn-sso">
+            <img src="portail-logo.webp" alt="البوابة الوطنية" class="sso-logo">
+            <span>الدخول عبر البوابة الوطنية</span>
+          </a>
+
+                </div>
+
+
+            </form>
+
+
+            <!-- =========================================
+                 FOOTER
+                 ========================================= -->
+
+            <div class="login-footer">
+                Copyright © <strong>DSII</strong> — Ministère de la Santé 2026            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+
+<!-- =========================================================
+     LOADING OVERLAY
+     ========================================================= -->
+<div class="login-loading-overlay" id="loginLoading" aria-hidden="true">
+    <div class="login-loading-card" role="status" aria-live="polite">
+        <div class="login-loading-spinner"></div>
+        <h2 class="login-loading-title">يرجى الانتظار</h2>
+        <p class="login-loading-text">جاري التحقق من المعلومات وتسجيل الدخول...</p>
+        <div class="login-loading-note">قد تستغرق العملية بضع لحظات</div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/main.js"></script>
+
+
+</body>
+
+</html>

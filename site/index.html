@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="موقع تسجيلات شبه الطبي">
+    <meta name="keywords" content="شبه الطبي, تسجيل شبه الطبي, مسابقة شبه الطبي, وزارة الصحة">
+    <title>موقع تسجيلات شبه الطبي</title>
+    <link rel="icon" href="img/favicon.ico">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP + FONT AWESOME -->
+    <link rel="stylesheet" href="administration/assets/css/bootstrap-rtl.css">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --charte-primary: #00566C;
+            --charte-secondary: #00AEB1;
+            --charte-light: #EAF3F2;
+            --charte-dark: #192B2A;
+            --charte-white: #FFFFFF;
+            --charte-border: #D7E6E4;
+            --charte-placeholder: #607875;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: var(--charte-light);
+            color: var(--charte-dark);
+            font-family: "DM Sans", "Noto Naskh Arabic", sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .brand-name,
+        .nav-link-custom,
+        .nav-login,
+        .hero-label,
+        .hero-title,
+        .hero-text,
+        .btn-primary-brand,
+        .btn-outline-brand,
+        .section-label,
+        .section-title,
+        .section-description,
+        .information-card h3,
+        .information-card p,
+        .document-card h3,
+        .document-card p,
+        .document-button,
+        .access-card h3,
+        .access-card p,
+        .access-button,
+        .footer-text {
+            font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+        }
+
+        /* =====================================================
+   NAVBAR
+   ===================================================== */
+
+        .main-navbar {
+            width: 100%;
+            background: var(--charte-white);
+            border-bottom: 1px solid var(--charte-border);
+            box-shadow: 0 4px 18px rgba(0, 86, 108, 0.08);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-inner {
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            margin: 0;
+            color: var(--charte-primary);
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Menu : visible en desktop */
+
+        .main-navigation {
+            display: flex !important;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link-custom {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            color: var(--charte-primary);
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 7px;
+            transition: color .25s ease, background-color .25s ease;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--charte-secondary);
+            background: rgba(0, 174, 177, 0.07);
+        }
+
+        .nav-link-custom.active {
+            color: var(--charte-secondary);
+        }
+
+        .nav-link-custom.active::after {
+            content: "";
+            position: absolute;
+            right: 15px;
+            left: 15px;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 3px;
+            background: var(--charte-secondary);
+        }
+
+        .nav-login {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            margin-right: 5px;
+            border-radius: 7px;
+            background: var(--charte-primary);
+            border: 1px solid var(--charte-primary);
+            color: var(--charte-white) !important;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all .3s ease;
+        }
+
+        .nav-login:hover {
+            background: var(--charte-secondary);
+            border-color: var(--charte-secondary);
+            color: var(--charte-white) !important;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================
+   BOUTON HAMBURGER
+   ===================================================== */
+
+        .navbar-toggler-custom {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 7px;
+            background: transparent;
+            border: 1px solid #006233;
+            color: #006233;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .navbar-toggler-custom:hover {
+            background: rgba(0, 98, 51, 0.10);
+            border-color: #006233;
+            color: #006233;
+        }
+
+        .navbar-toggler-custom:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 98, 51, 0.20);
+        }
+
+        /* =====================================================
+   HERO
+   ===================================================== */
+
+        .hero {
+            position: relative;
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-image: linear-gradient(135deg, rgba(0, 86, 108, 0.96), rgba(0, 174, 177, 0.86)), url("img/carousel-1.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            top: -230px;
+            left: -180px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            bottom: -240px;
+            right: -150px;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            color: var(--charte-white);
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 22px;
+            margin-bottom: 24px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            color: var(--charte-white);
+            font-size: 18px;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            margin: 0 0 20px;
+            color: var(--charte-white);
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 700;
+            line-height: 1.35;
+            text-shadow: 0 3px 15px rgba(0, 86, 108, .45);
+        }
+
+        .hero-text {
+            max-width: 760px;
+            margin: 0 auto 35px;
+            color: var(--charte-white);
+            font-size: clamp(20px, 2.5vw, 27px);
+            font-weight: 500;
+            line-height: 1.9;
+            text-shadow: 0 2px 8px rgba(0, 86, 108, .35);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 205px;
+            padding: 13px 28px;
+            border-radius: 7px;
+            background: var(--charte-secondary);
+            border: 1px solid var(--charte-secondary);
+            color: var(--charte-white) !important;
+            font-size: 19px;
+            font-weight: 600;
+            box-shadow: 0 8px 22px rgba(0, 86, 108, .25);
+            transition: all .3s ease;
+        }
+
+        .btn-primary-brand:hover {
+            background: var(--charte-white);
+            border-color: var(--charte-white);
+            color: var(--charte-primary) !important;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 205px;
+            padding: 13px 28px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .10);
+            border: 1px solid rgba(255, 255, 255, .60);
+            color: var(--charte-white) !important;
+            font-size: 19px;
+            font-weight: 600;
+            transition: all .3s ease;
+        }
+
+        .btn-outline-brand:hover {
+            background: var(--charte-white);
+            border-color: var(--charte-white);
+            color: var(--charte-primary) !important;
+            transform: translateY(-3px);
+        }
+
+        /* =====================================================
+   INFORMATION SECTION
+   ===================================================== */
+
+        .information {
+            padding: 75px 0 85px;
+            background: var(--charte-light);
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--charte-secondary);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            color: var(--charte-primary);
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .section-description {
+            margin: 0;
+            color: var(--charte-placeholder);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+   CARDS
+   ===================================================== */
+
+        .information-card,
+        .access-card {
+            height: 100%;
+            padding: 38px 32px;
+            background: var(--charte-white);
+            border: 1px solid var(--charte-border);
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 86, 108, .08);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .information-card:hover,
+        .access-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 86, 108, .14);
+        }
+
+        .card-icon {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: rgba(0, 174, 177, .10);
+            color: var(--charte-secondary);
+            font-size: 30px;
+        }
+
+        .information-card h3,
+        .access-card h3 {
+            margin: 0 0 14px;
+            color: var(--charte-primary);
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .information-card p,
+        .access-card p {
+            margin: 0 0 25px;
+            color: var(--charte-placeholder);
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.9;
+        }
+
+        .document-card {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            padding: 38px 32px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--charte-primary), var(--charte-secondary));
+            color: var(--charte-white);
+            box-shadow: 0 10px 30px rgba(0, 86, 108, .18);
+        }
+
+        .document-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            left: -100px;
+            bottom: -120px;
+        }
+
+        .document-card .card-icon {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, .14);
+            color: var(--charte-white);
+        }
+
+        .document-card h3 {
+            position: relative;
+            z-index: 2;
+            margin: 0 0 14px;
+            color: var(--charte-white);
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .document-card p {
+            position: relative;
+            z-index: 2;
+            margin: 0 0 25px;
+            color: rgba(255, 255, 255, .92);
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.9;
+        }
+
+        .document-button {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 25px;
+            border-radius: 7px;
+            background: var(--charte-white);
+            border: 1px solid var(--charte-white);
+            color: var(--charte-primary) !important;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all .3s ease;
+        }
+
+        .document-button:hover {
+            background: var(--charte-light);
+            color: var(--charte-primary) !important;
+            transform: translateY(-2px);
+        }
+
+        .access-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 28px;
+            border-radius: 7px;
+            background: var(--charte-primary);
+            border: 1px solid var(--charte-primary);
+            color: var(--charte-white) !important;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all .3s ease;
+        }
+
+        .access-button:hover {
+            background: var(--charte-secondary);
+            border-color: var(--charte-secondary);
+            color: var(--charte-white) !important;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================
+   FOOTER
+   ===================================================== */
+
+        .footer {
+            padding: 28px 0;
+            background: var(--charte-primary);
+            color: var(--charte-white);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-text {
+            margin: 0;
+            color: var(--charte-white);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .footer-brand {
+            color: rgba(255, 255, 255, .80);
+            font-family: "DM Sans", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* =====================================================
+   BACK TO TOP
+   ===================================================== */
+
+        .back-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            background: var(--charte-secondary);
+            border: 1px solid var(--charte-secondary);
+            color: var(--charte-white);
+            font-family: "DM Sans", sans-serif;
+            font-size: 21px;
+            box-shadow: 0 6px 18px rgba(0, 86, 108, .25);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all .3s ease;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-top:hover {
+            background: var(--charte-primary);
+            border-color: var(--charte-primary);
+            color: var(--charte-white);
+            transform: translateY(-3px);
+        }
+
+        /* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+        @media (max-width: 991.98px) {
+            .navbar-inner {
+                min-height: 82px;
+                padding: 10px 15px;
+                flex-wrap: wrap;
+            }
+            /* BOUTON HAMBURGER FORCÉ VISIBLE EN MOBILE */
+            .navbar-toggler-custom {
+                display: inline-flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: static !important;
+                order: 2;
+            }
+            /* Cache le menu en mobile par défaut */
+            .main-navigation,
+            .main-navigation.collapse:not(.show) {
+                display: none !important;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: 12px 0 10px;
+                margin-top: 8px;
+                border-top: 1px solid var(--charte-border);
+                flex-basis: 100%;
+                order: 3;
+            }
+            /* Quand Bootstrap ouvre le menu (.show) → on affiche */
+            .main-navigation.show {
+                display: flex !important;
+            }
+            .nav-link-custom,
+            .nav-login {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            .nav-link-custom.active::after {
+                display: none;
+            }
+            .nav-login {
+                margin-right: 0;
+                margin-top: 6px;
+            }
+            .hero {
+                min-height: 520px;
+            }
+            .hero-container {
+                padding: 60px 20px;
+            }
+            .information {
+                padding: 60px 15px 70px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .brand-logo {
+                width: 58px;
+                height: 58px;
+            }
+            .brand-name {
+                font-size: 21px;
+            }
+            .hero {
+                min-height: 510px;
+            }
+            .hero-title {
+                font-size: 38px;
+            }
+            .hero-text {
+                font-size: 20px;
+            }
+            .hero-actions {
+                flex-direction: column;
+            }
+            .btn-primary-brand,
+            .btn-outline-brand {
+                width: 100%;
+                max-width: 300px;
+            }
+            .section-title {
+                font-size: 31px;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .brand-logo {
+                width: 58px;
+                height: 58px;
+            }
+            .brand-name {
+                font-size: 21px;
+            }
+            .hero {
+                min-height: 500px;
+            }
+            .hero-container {
+                padding: 45px 18px;
+            }
+            .hero-label {
+                font-size: 16px;
+                padding: 7px 16px;
+            }
+            .hero-title {
+                font-size: 33px;
+            }
+            .hero-text {
+                font-size: 18px;
+            }
+            .information {
+                padding: 50px 15px 60px;
+            }
+            .information-card,
+            .document-card,
+            .access-card {
+                padding: 30px 23px;
+            }
+            .information-card h3,
+            .document-card h3,
+            .access-card h3 {
+                font-size: 24px;
+            }
+            .back-top {
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+     NAVBAR
+     ========================================================= -->
+    <header class="main-navbar">
+        <div class="container">
+            <div class="navbar-inner">
+
+                <!-- Logo -->
+                <a href="index.html" class="brand" aria-label="وزارة الصحة">
+        <img src="img/logo.png" alt="وزارة الصحة" class="brand-logo">
+        <span class="brand-name">وزارة الصحة</span>
+      </a>
+
+                <!-- Bouton hamburger -->
+                <button class="navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+
+                <!-- Menu -->
+                <nav class="main-navigation collapse navbar-collapse" id="mainMenu" aria-label="القائمة الرئيسية">
+                    <a href="index.html" class="nav-link-custom active">الصفحة الرئيسية</a>
+                    <a href="docs/formulaire.pdf" target="_blank" rel="noopener noreferrer" class="nav-link-custom">تحميل استمارة المعلومات</a>
+                    <a href="arrete.html" class="nav-link-custom">القرار</a>
+                    <a href="login.html" class="nav-login">دخول إلى الحساب</a>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+     HERO
+     ========================================================= -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+
+                <div class="hero-label">وزارة الصحة</div>
+
+                <h1 class="hero-title">موقع تسجيل شبه الطّبي</h1>
+
+                <p class="hero-text">نتائج المسابقة في حسابكم الخاص على الموقع</p>
+
+                <div class="hero-actions">
+                    <a href="login.html" class="btn-primary-brand">دخول إلى الحساب</a>
+                    <a href="docs/formulaire.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline-brand">تحميل استمارة المعلومات</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+     INFORMATION SECTION
+     ========================================================= -->
+    <section class="information">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="section-label">المعلومات الرسمية</span>
+                <h2 class="section-title">فضاء المعلومات الخاصة بالمسابقة</h2>
+                <p class="section-description">
+                    يمكنكم الاطلاع على الوثائق والمعلومات المتعلقة بمسابقة شبه الطبي من خلال الروابط المتاحة.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- CARD 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="information-card">
+                        <div class="card-icon">📄</div>
+                        <h3>مساعد تمريض للصحة العمومية</h3>
+                        <p>
+                            للاطلاع على القرار المتعلق بمساعدي التمريض للصحة العمومية، يمكنكم فتح الوثيقة الرسمية.
+                        </p>
+                        <a href="docs/3_Aides_Soigants.pdf" target="_blank" rel="noopener noreferrer" class="access-button">
+            إقرأ القرار
+          </a>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="document-card">
+                        <div class="card-icon">📋</div>
+                        <h3>استمارة المعلومات</h3>
+                        <p>
+                            يمكنكم تحميل استمارة المعلومات والاطلاع عليها قبل إتمام إجراءات التسجيل.
+                        </p>
+                        <a href="docs/formulaire.pdf" target="_blank" rel="noopener noreferrer" class="document-button">
+            تحميل الاستمارة
+          </a>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="access-card">
+                        <div class="card-icon">🔐</div>
+                        <h3>حسابي الخاص</h3>
+                        <p>
+                            للوصول إلى حسابكم الخاص والاطلاع على نتائج المسابقة، يرجى الدخول إلى فضاء التسجيل.
+                        </p>
+                        <a href="login.html" class="access-button">الدخول إلى الحساب</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+     FOOTER
+     ========================================================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="footer-text">موقع تسجيلات شبه الطبي</p>
+                <div class="footer-brand">MS - DSII © 2024</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+     BACK TO TOP
+     ========================================================= -->
+    <a href="#" class="back-top" id="backTop" aria-label="العودة إلى الأعلى">↑</a>
+
+    <!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // Back to top
+            const backTop = document.getElementById("backTop");
+
+            window.addEventListener("scroll", function() {
+                if (window.scrollY > 300) backTop.classList.add("show");
+                else backTop.classList.remove("show");
+            });
+
+            backTop.addEventListener("click", function(event) {
+                event.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+            // Fermeture automatique du menu mobile après clic
+            const menu = document.getElementById('mainMenu');
+            if (menu) {
+                document.querySelectorAll('#mainMenu a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && menu.classList.contains('show')) {
+                            const collapse = bootstrap.Collapse.getInstance(menu) || new bootstrap.Collapse(menu, {
+                                toggle: false
+                            });
+                            collapse.hide();
+                        }
+                    });
+                });
+            }
+
+        });
+    </script>
+</body>
+
+</html>
