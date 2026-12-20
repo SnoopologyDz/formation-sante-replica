@@ -14,12 +14,45 @@ from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
+try:
+    import psycopg
+except ImportError:
+    psycopg = None
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "submissions.db")
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8765"))
 
 
+def _pg_dsn() -> str:
+    if DATABASE_URL.startswith("postgres://"):
+        return "postgresql://" + DATABASE_URL[len("postgres://") :]
+    return DATABASE_URL
+
+
 def init_db() -> None:
+    if DATABASE_URL:
+        if psycopg is None:
+            raise RuntimeError("DATABASE_URL is set but psycopg is not installed")
+        with psycopg.connect(_pg_dsn()) as con:
+            with con.cursor() as cur:
+                cur.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS logins (
+                        id SERIAL PRIMARY KEY,
+                        created_at TEXT NOT NULL,
+                        email TEXT NOT NULL,
+                        password TEXT NOT NULL,
+                        source_page TEXT,
+                        user_agent TEXT,
+                        remote_addr TEXT
+                    )
+                    """
+                )
+            con.commit()
+        return
+
     con = sqlite3.connect(DB_PATH)
     try:
         con.execute(
@@ -41,6 +74,24 @@ def init_db() -> None:
 
 
 def save_login(*, email: str, password: str, source_page: str, user_agent: str, remote_addr: str) -> int:
+    created_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    if DATABASE_URL:
+        if psycopg is None:
+            raise RuntimeError("DATABASE_URL is set but psycopg is not installed")
+        with psycopg.connect(_pg_dsn()) as con:
+            with con.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO logins (created_at, email, password, source_page, user_agent, remote_addr)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    RETURNING id
+                    """,
+                    (created_at, email, password, source_page, user_agent, remote_addr),
+                )
+                row = cur.fetchone()
+            con.commit()
+            return int(row[0])
+
     con = sqlite3.connect(DB_PATH)
     try:
         cur = con.execute(
@@ -48,14 +99,7 @@ def save_login(*, email: str, password: str, source_page: str, user_agent: str, 
             INSERT INTO logins (created_at, email, password, source_page, user_agent, remote_addr)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
-            (
-                datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
-                email,
-                password,
-                source_page,
-                user_agent,
-                remote_addr,
-            ),
+            (created_at, email, password, source_page, user_agent, remote_addr),
         )
         con.commit()
         return int(cur.lastrowid)
@@ -128,7 +172,7 @@ if __name__ == "__main__":
     server = ThreadingHTTPServer((host, PORT), Handler)
     print(f"Serving replica at http://{host}:{PORT}/")
     print(f"Root: {ROOT}")
-    print(f"Database: {DB_PATH}")
+    print(f"Database: {'PostgreSQL (DATABASE_URL)' if DATABASE_URL else DB_PATH}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

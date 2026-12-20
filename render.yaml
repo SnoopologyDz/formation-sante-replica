@@ -2,6 +2,6 @@ services:
   - type: web
     name: formation.sante.gov.dz
     runtime: python
-    buildCommand: ""
+    buildCommand: "pip install -r requirements.txt"
     startCommand: python serve_local.py
     plan: free
